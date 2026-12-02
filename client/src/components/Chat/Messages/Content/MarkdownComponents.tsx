@@ -2,12 +2,14 @@ import React, { memo, useMemo, useRef, useEffect } from 'react';
 import { useRecoilValue } from 'recoil';
 import { useToastContext } from '@librechat/client';
 import { PermissionTypes, Permissions, apiBaseUrl } from 'librechat-data-provider';
+import type { ExtraProps } from 'react-markdown';
 import Mermaid, { MermaidErrorBoundary } from '~/components/Messages/Content/Mermaid';
 import CodeBlock from '~/components/Messages/Content/CodeBlock';
 import useHasAccess from '~/hooks/Roles/useHasAccess';
 import { useFileDownload } from '~/data-provider';
 import { useCodeBlockContext } from '~/Providers';
 import { handleDoubleClick, triggerDownload } from '~/utils';
+import TableExport from './TableExport';
 import { useLocalize } from '~/hooks';
 import store from '~/store';
 
@@ -187,12 +189,19 @@ p.displayName = 'MarkdownParagraph';
 
 type TTableProps = {
   children: React.ReactNode;
+  node?: ExtraProps['node'];
 };
 
-export const table: React.ElementType = memo(function MarkdownTable({ children }: TTableProps) {
+export const table: React.ElementType = memo(function MarkdownTable({
+  children,
+  node,
+}: TTableProps) {
   return (
-    <div className="markdown-table-wrapper w-full max-w-full">
-      <table>{children}</table>
+    <div className="markdown-table-block w-full max-w-full">
+      <div className="markdown-table-wrapper w-full max-w-full">
+        <table>{children}</table>
+      </div>
+      <TableExport node={node} />
     </div>
   );
 });

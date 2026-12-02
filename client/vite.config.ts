@@ -313,6 +313,9 @@ export default defineConfig(({ command }) => ({
                   if (normalizedId.includes('heic-to')) {
                     return 'heic-converter';
                   }
+                  if (normalizedId.includes('/node_modules/xlsx/')) {
+                    return 'xlsx-export';
+                  }
 
                   // Existing chunks
                   if (normalizedId.includes('@radix-ui')) {
