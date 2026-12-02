@@ -1496,6 +1496,16 @@ button {
   background-color: transparent;
 }
 
+.markdown-table-block {
+  margin-bottom: 1.75em;
+  margin-top: 1.75em;
+}
+
+.markdown-table-block table {
+  margin-bottom: 0;
+  margin-top: 0;
+}
+
 .markdown-table-wrapper {
   -webkit-overflow-scrolling: touch;
   overflow-x: auto;
