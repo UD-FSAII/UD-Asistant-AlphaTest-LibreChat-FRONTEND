@@ -58,7 +58,7 @@ interface:
   agentApiKeys: true       # disable user-generated agent API keys
   buildInfo: false
   memories: false
-  customWelcome: "Welcome to UD Assistant. Ask a question, upload a document, or share an image to get started.."
+  customWelcome: "Welcome to Henchat. Ask a question, upload a document, or share an image to get started."
 endpoints:
   agents:
     disableBuilder: false          # keep the agent builder hidden (simplified UI)
@@ -124,9 +124,11 @@ endpoints:
 modelSpecs:
   enforce: false        # false = your prompt is the DEFAULT, users can still tweak params
   prioritize: true      # this spec is the default selection on new chats
+  addedEndpoints: ["agents"]   # picker = the specs below + Agents; raw vLLM endpoints stay hidden
   list:
     - name: "ud-assistant"
-      label: "UD Assistant"
+      label: "Henchat"
+      iconURL: "/assets/logo.svg"
       default: true
       description: "Fast answers for everyday questions"
       webSearch: true 
@@ -208,7 +210,8 @@ modelSpecs:
           Once you decline a request, do not re-plan it or search for alternatives.
           Respond briefly, offer one legitimate alternative if obvious, and move on.
     - name: "ud-assistant-thinking"
-      label: "UD Assistant (Deep thinking, Experimental)"
+      label: "Henchat (Deep thinking, Experimental)"
+      iconURL: "/assets/logo.svg"
       default: false
       description: "Slower, reasons step-by-step. Best for complex questions. Experimental — if the thinking section starts repeating itself, press stop and ask again."
       webSearch: true 
@@ -298,14 +301,6 @@ modelSpecs:
 
           Once you decline a request, do not re-plan it or search for alternatives.
           Respond briefly, offer one legitimate alternative if obvious, and move on.
-    - name: "ud-assistant-kb"
-      label: "UD Assistant (UD documents)"
-      default: false
-      description: "Answers from University of Delaware reference documents. No web search."
-      preset:
-        endpoint: "agents"
-        agent_id: "agent_8OEpHvM3v6dVpx2CGZDZl"
-        maxContextTokens: 180000
 webSearch:
   searchProvider: "searxng"
   searxngInstanceUrl: "${SEARXNG_INSTANCE_URL}"

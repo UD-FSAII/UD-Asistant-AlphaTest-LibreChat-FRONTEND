@@ -18,6 +18,12 @@ interface AgentMarketplaceProps {
 }
 
 /**
+ * UD Assistant customization: category tabs are hidden while there are only a few agents, and the
+ * page always lists every agent ("all"). Set to true to bring the tabs back.
+ */
+const SHOW_CATEGORY_TABS = false;
+
+/**
  * AgentMarketplace - Main component for browsing and discovering agents
  *
  * Provides tabbed navigation for different agent categories,
@@ -38,7 +44,9 @@ const AgentMarketplace: React.FC<AgentMarketplaceProps> = ({ className = '' }) =
   // Animation state
   type Direction = 'left' | 'right';
   // Initialize with a default value to prevent rendering issues
-  const [displayCategory, setDisplayCategory] = useState<string>(category || 'all');
+  const [displayCategory, setDisplayCategory] = useState<string>(
+    SHOW_CATEGORY_TABS ? category || 'all' : 'all',
+  );
   const [nextCategory, setNextCategory] = useState<string | null>(null);
   const [isTransitioning, setIsTransitioning] = useState<boolean>(false);
   const [animationDirection, setAnimationDirection] = useState<Direction>('right');
@@ -63,6 +71,7 @@ const AgentMarketplace: React.FC<AgentMarketplaceProps> = ({ className = '' }) =
   // Handle initial category when on /agents without a category
   useEffect(() => {
     if (
+      SHOW_CATEGORY_TABS &&
       !category &&
       window.location.pathname === '/agents' &&
       categoriesQuery.data &&
@@ -141,7 +150,7 @@ const AgentMarketplace: React.FC<AgentMarketplaceProps> = ({ className = '' }) =
    * Sync display when URL changes externally (back/forward)
    */
   useEffect(() => {
-    if (category && category !== displayCategory && !isTransitioning) {
+    if (SHOW_CATEGORY_TABS && category && category !== displayCategory && !isTransitioning) {
       // URL changed externally, update display without animation
       setDisplayCategory(category);
     }
@@ -231,13 +240,14 @@ const AgentMarketplace: React.FC<AgentMarketplaceProps> = ({ className = '' }) =
                   {!isSmallScreen && <MarketplaceAdminSettings />}
                 </div>
 
-                {/* Category tabs */}
-                <CategoryTabs
-                  categories={categoriesQuery.data || []}
-                  activeTab={displayCategory}
-                  isLoading={categoriesQuery.isLoading}
-                  onChange={handleTabChange}
-                />
+                {SHOW_CATEGORY_TABS && (
+                  <CategoryTabs
+                    categories={categoriesQuery.data || []}
+                    activeTab={displayCategory}
+                    isLoading={categoriesQuery.isLoading}
+                    onChange={handleTabChange}
+                  />
+                )}
               </div>
             </div>
             {/* Scrollable content area */}
